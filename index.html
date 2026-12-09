@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMART CLASS - Scanner QR</title>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f7f1;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #234536;
+    }
+
+    .card {
+      background: white;
+      max-width: 520px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 2px 12px #0002;
+    }
+
+    h2 { color: #176b45; }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    #mulai { background: #176b45; color: white; }
+    #berhenti { background: #f2c230; color: #333; }
+
+    #hasil {
+      margin-top: 20px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    #qr-reader {
+      width: 100%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>SMART CLASS</h2>
+    <p>Scanner QR Code Presensi</p>
+
+    <div id="qr-reader"></div>
+
+    <p id="hasil">Kamera belum diaktifkan</p>
+
+    <button id="mulai" onclick="mulaiScan()">MULAI SCAN</button>
+    <button id="berhenti" onclick="berhentiScan()">BERHENTI</button>
+  </div>
+
+  <script>
+    let scanner = null;
+
+    function mulaiScan() {
+      if (scanner) return;
+
+      scanner = new Html5Qrcode("qr-reader");
+
+      scanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 250, height: 250 } },
+        function(teks) {
+          document.getElementById("hasil").textContent =
+            "QR TERBACA: " + teks;
+
+          berhentiScan();
+        }
+      ).catch(function(error) {
+        document.getElementById("hasil").textContent =
+          "Kamera gagal dibuka: " + error;
+        scanner = null;
+      });
+    }
+
+    function berhentiScan() {
+      if (scanner) {
+        scanner.stop().then(function() {
+          scanner.clear();
+          scanner = null;
+        }).catch(function(error) {
+          document.getElementById("hasil").textContent =
+            "Gagal menghentikan kamera: " + error;
+        });
+      }
+    }
+  </script>
+</body>
+</html>
