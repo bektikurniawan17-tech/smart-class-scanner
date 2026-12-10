@@ -112,32 +112,18 @@ async function(teks) {
   document.getElementById("hasil").textContent =
     "Mengirim presensi...";
 
-  try {
-    const respons = await fetch(
-      "https://script.google.com/macros/s/AKfycbxxmwzhqZol7W7Ka70g4Ql4r4NERpqaR3tsSj5-cQyl4yDOhNNLxxsWcSGhiWRdEK31Cw/exec",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify({
-          idSesi: idSesi,
-          idSiswa: teks.trim(),
-          token: token
-        })
-      }
-    );
+  
+document.getElementById("kirimSesi").value = idSesi;
+document.getElementById("kirimSiswa").value = teks.trim();
+document.getElementById("kirimToken").value = token;
 
-    const hasil = await respons.json();
+document.getElementById("hasil").textContent =
+  "Mengirim presensi " + teks.trim() + "...";
 
-    document.getElementById("hasil").textContent =
-      hasil.success ? hasil.message : "GAGAL: " + hasil.message;
+document.getElementById("formPresensi").submit();
 
-  } catch (error) {
-    document.getElementById("hasil").textContent =
-      "Koneksi gagal: " + error.message;
-  }
-}
+document.getElementById("hasil").textContent =
+  "Data dikirim. Periksa tab PRESENSI untuk memastikan tersimpan.";
 
       ).catch(function(error) {
         document.getElementById("hasil").textContent =
