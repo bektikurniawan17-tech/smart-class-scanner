@@ -82,6 +82,17 @@
     <button id="berhenti" onclick="berhentiScan()">BERHENTI</button>
   </div>
 
+<iframe name="kirimFrame" id="kirimFrame" style="display:none;"></iframe>
+
+<form id="formPresensi"
+      method="POST"
+      target="kirimFrame"
+      action="https://script.google.com/macros/s/AKfycbxxmwzhqZol7W7Ka70g4Ql4r4NERpqaR3tsSj5-cQyl4yDOhNNLxxsWcSGhiWRdEK31Cw/exec">
+  <input type="hidden" name="idSesi" id="kirimSesi">
+  <input type="hidden" name="idSiswa" id="kirimSiswa">
+  <input type="hidden" name="token" id="kirimToken">
+</form>
+
   <script>
     let scanner = null;
 
