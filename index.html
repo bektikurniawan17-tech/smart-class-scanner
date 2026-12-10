@@ -126,7 +126,7 @@ document.getElementById("formPresensi").submit();
 document.getElementById("hasil").textContent =
   "Data dikirim. Periksa tab PRESENSI untuk memastikan tersimpan.";
 
-      ).catch(function(error) {
+     }).catch(function(error) {
         document.getElementById("hasil").textContent =
           "Kamera gagal dibuka: " + error;
         scanner = null;
