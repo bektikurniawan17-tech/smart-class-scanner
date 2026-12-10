@@ -87,6 +87,7 @@
 
     function mulaiScan() {
       if (scanner) return;
+      document.getElementById("hasil").textContent = "Meminta akses kamera...";
 
       scanner = new Html5Qrcode("qr-reader");
 
